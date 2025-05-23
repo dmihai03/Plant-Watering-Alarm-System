@@ -1,39 +1,34 @@
-// +---------------------------------------------------------------------------+
-// |                             PM/MA lab skel                                |
-// +---------------------------------------------------------------------------+
-
-//! By default, this app prints a "Hello world" message with `defmt`.
-
 #![no_std]
 #![no_main]
 
 use embassy_rp::adc::{Config as ConfigAdc, InterruptHandler, Adc, Channel as AdcChannel};
-use embassy_rp::pwm::{Config as ConfigPwm, Pwm, SetDutyCycle};
-use embassy_rp::gpio::{Level, Output, Pull};
-use embassy_rp::{bind_interrupts, config};
+use embassy_rp::pwm::{Config as ConfigPwm, Pwm};
+use embassy_rp::gpio::{Level, Pull, OutputOpenDrain};
+use embassy_rp::bind_interrupts;
 use embassy_executor::Spawner;
-use embassy_time::{Duration, Timer};
-use embassy_sync::channel::{Channel, Receiver, Sender};
-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+use embassy_time::{Duration, Timer, Delay};
 use {defmt_rtt as _, panic_probe as _};
-use defmt::info;
+use embassy_rp::i2c::{I2c, InterruptHandler as I2CInterruptHandler, Config as I2cConfig};
+use embedded_hal_async::i2c::{Error, I2c as _};
+use embassy_rp::peripherals::I2C1;
+use lcd_lcm1602_i2c::sync_lcd as lcd_i2c;
+use core::fmt::Write;
 
 // Import interrupts definition module
 mod irqs;
 
-bind_interrupts!(struct Irqs { ADC_IRQ_FIFO => InterruptHandler; });
-
-enum BuzzerCmd {
-    On, Off
-}
-
 enum LEDColor {
-    Red, Green, Blue, Yellow, Purple
+    Red, Green, Blue, Yellow
 }
 
-static BUZZER_CHANNEL: Channel<CriticalSectionRawMutex, BuzzerCmd, 4> = Channel::new();
+// Maximum ADC value for humidity sensor
+const HUM_MAX_VALUE: f32 = 4096.0;
 
-const HUM_MAX_VALUE: f32 = 4096.0; // Maximum ADC value for humidity sensor
+// I2C address for the LCD
+const LCD_ADDRESS: u8 = 0x27;
+
+bind_interrupts!(struct Irqs { ADC_IRQ_FIFO => InterruptHandler; });
+bind_interrupts!(struct I2cIrqs { I2C1_IRQ => I2CInterruptHandler<I2C1>; });
 
 fn init_pwm_config() -> (ConfigPwm, ConfigPwm, ConfigPwm) {
     let mut config_red: ConfigPwm = Default::default();
@@ -59,8 +54,7 @@ fn compute_humidity(adc_value: u16) -> (u32, u32) {
     (hum_whole, hum_fraction)
 }
 
-fn set_led_color( config_red: &mut ConfigPwm, config_green: &mut ConfigPwm, config_blue: &mut ConfigPwm,
-                pwm_red: &mut Pwm, pwm_green: &mut Pwm, pwm_blue: &mut Pwm, color: LEDColor) {
+fn set_led_color( config_red: &mut ConfigPwm, config_green: &mut ConfigPwm, config_blue: &mut ConfigPwm, pwm_red: &mut Pwm, pwm_green: &mut Pwm, pwm_blue: &mut Pwm, color: LEDColor) {
     match color {
         LEDColor::Red => {
             config_red.compare_a = 0;
@@ -82,11 +76,6 @@ fn set_led_color( config_red: &mut ConfigPwm, config_green: &mut ConfigPwm, conf
             config_green.compare_a = config_green.top / 2;
             config_blue.compare_a = config_blue.top;
         }
-        LEDColor::Purple => {
-            config_red.compare_a = config_red.top / 2;
-            config_green.compare_a = config_green.top;
-            config_blue.compare_a = config_blue.top / 2;
-        }
     }
 
     pwm_red.set_config(config_red);
@@ -94,35 +83,12 @@ fn set_led_color( config_red: &mut ConfigPwm, config_green: &mut ConfigPwm, conf
     pwm_blue.set_config(config_blue);
 }
 
-#[embassy_executor::task]
-async fn buzzer_toggle(mut buzzer: Output<'static>) {
-    let delay = Duration::from_secs(1);
-    let receiver = BUZZER_CHANNEL.receiver();
-    let mut toggle = false;
-
-    loop {
-        if let Ok(cmd) = receiver.try_receive() {
-            match cmd {
-                BuzzerCmd::Off => toggle = false,
-                BuzzerCmd::On => toggle = true,
-            }
-        }
-
-        if toggle {
-            buzzer.toggle();
-            Timer::after(delay / 4).await;
-            buzzer.toggle();
-        }
-
-        Timer::after(delay * 2).await;
-    }
-}
-
 #[embassy_executor::main]
 async fn main(_spawner: Spawner) {
     // Get a handle to the RP's peripherals.
     let peripherals = embassy_rp::init(Default::default());
-    let buzzer = embassy_rp::gpio::Output::new(peripherals.PIN_3, Level::Low);
+    let mut buzzer = embassy_rp::gpio::Output::new(peripherals.PIN_3, Level::Low);
+    let mut buzzer_toggle = false;
 
     // Set up the PWM configuration
     let (mut config_red, mut config_green, mut config_blue) = init_pwm_config();
@@ -132,51 +98,82 @@ async fn main(_spawner: Spawner) {
     let mut pwm_green = Pwm::new_output_a(peripherals.PWM_SLICE6, peripherals.PIN_12, config_green.clone());
     let mut pwm_blue = Pwm::new_output_a(peripherals.PWM_SLICE7, peripherals.PIN_14, config_blue.clone());
 
+    // Set up the ADC for humidity sensor
     let mut adc = Adc::new(peripherals.ADC, Irqs, ConfigAdc::default());
     let mut adc_pin = AdcChannel::new_pin(peripherals.PIN_27, Pull::None); 
 
-    let sender = BUZZER_CHANNEL.sender();
+    // Set up the LCD I2C interface
+    let sda = peripherals.PIN_6;
+    let scl = peripherals.PIN_7;
+    let mut i2c_lcd = I2c::new_async(peripherals.I2C1, scl, sda, I2cIrqs, I2cConfig::default());
 
-    // Background task for buzzer toggle
-    _spawner.spawn(buzzer_toggle(buzzer)).unwrap();
+    let mut lcd_delay = Delay;
 
-    loop {
-        // Read ADC value from sensor
-        Timer::after(Duration::from_secs(2)).await;
+    // Initialize the LCD
+    let res = lcd_i2c::Lcd::new(&mut i2c_lcd, &mut lcd_delay)
+        .with_address(LCD_ADDRESS)
+        .with_cursor_on(false)
+        .with_rows(2)
+        .init();
 
-        let adc_value = adc.read(&mut adc_pin).await.unwrap();
-        let (hum_whole, hum_fraction) = compute_humidity(adc_value);
-        
-        // TODO: change this to display to screen when connected
-        info!("Humidity: {}.{}%", hum_whole, hum_fraction % 100);
-
-        match hum_whole {
-            0..=49 => {
-                // Too low, turn on the buzzer and set LED to red
-                sender.send(BuzzerCmd::On).await;
-                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Red);
-            }
-            50..=55 => {
-                // Normal to low, turn off the buzzer and set LED to yellow
-                sender.send(BuzzerCmd::Off).await;
-                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Yellow);
-            }
-            56..=70 => {
-                // Normal, turn off the buzzer and set LED to green
-                sender.send(BuzzerCmd::Off).await;
-                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Green);
-            }
-            71..=100 => {
-                // Too high, turn on the buzzer and set LED to blue
-                sender.send(BuzzerCmd::On).await;
-                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Blue);
-            }
-            _ => {
-                // Invalid value, turn on the buzzer and set LED to Purple
-                sender.send(BuzzerCmd::On).await;
-                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Purple);
-            }
-        }
+    if res.is_err() {
+        panic!("LCD initialization failed");
     }
 
+    let mut lcd = res.unwrap();
+
+    loop {
+        // Toggle buzzer if needed
+        if buzzer_toggle {
+            buzzer.set_high();
+            Timer::after(Duration::from_millis(250)).await;
+            buzzer.set_low();
+        }
+
+        // Read humidity value
+        let adc_value = adc.read(&mut adc_pin).await.unwrap();
+        let (hum_whole, hum_fraction) = compute_humidity(adc_value);
+
+        // Display humidity on LCD
+        lcd.clear().unwrap();
+        lcd.set_cursor(0, 0).unwrap();
+        lcd.write_str("Hu:").unwrap();
+
+        lcd.set_cursor(0, 3).unwrap();
+        
+        let mut s: heapless::String<32> = heapless::String::new();
+        write!(&mut s, "{}.{:.02}", hum_whole, hum_fraction).unwrap();
+        lcd.write_str(&s).unwrap();
+
+        // Display temperature on LCD
+        lcd.set_cursor(0, 9).unwrap();
+        lcd.write_str("T:").unwrap();
+        lcd.write_str("25.02").unwrap();
+
+        match hum_whole {
+            0..=40 => {
+                // Too low, turn on the buzzer and set LED to red
+                buzzer_toggle = true;
+                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Red);
+            }
+            41..=50 => {
+                // Normal to low, turn off the buzzer and set LED to yellow, marking the plant has to be watered soon
+                buzzer_toggle = false;
+                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Yellow);
+            }
+            51..=75 => {
+                // Normal, turn off the buzzer and set LED to green
+                buzzer_toggle = false;
+                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Green);
+            }
+            76.. => {
+                // Too high, turn on the buzzer and set LED to blue
+                buzzer_toggle = true;
+                set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Blue);
+            }
+        }
+
+        // Wait for a while before the next reading
+        Timer::after(Duration::from_secs(2)).await;
+    }
 }
