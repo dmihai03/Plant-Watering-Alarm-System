@@ -241,7 +241,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "DADA.kicad_pro",
+    "filename": "schematic.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -388,7 +388,7 @@
     },
     "net_format_name": "",
     "page_layout_descr_file": "",
-    "plot_directory": "Desktop/",
+    "plot_directory": "../../website/website/versioned_docs/version-acs_cc/project/2025/mihai.pacuraru/",
     "space_save_all_events": true,
     "spice_current_sheet_as_root": false,
     "spice_external_command": "spice \"%I\"",

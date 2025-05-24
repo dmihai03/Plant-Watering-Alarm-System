@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "07271398-dc5d-4d53-a521-b99fcb5d62d2")
-	(paper "User" 114.3 114.3)
+	(paper "User" 139.7 127)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
@@ -2217,6 +2217,202 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Sensor_Pressure:XGZP6859D"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -5.08 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "XGZP6859D"
+				(at 1.27 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Sensor_Pressure:CFSensor_XGZP6859D_7x7mm"
+				(at 2.54 -15.24 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://cfsensor.com/wp-content/uploads/2025/02/XGZP6859D-Pressure-Sensor-V2.8.pdf"
+				(at 0 -12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "I2C pressure sensor, 24-bit, 2.5..5.5V supply"
+				(at 2.54 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "cfsensor sencoch"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*CFSensor?XGZP6859*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "XGZP6859D_0_1"
+				(rectangle
+					(start -5.08 7.62)
+					(end 5.08 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "XGZP6859D_1_0"
+				(pin no_connect line
+					(at -5.08 2.54 0)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -5.08 0 0)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "XGZP6859D_1_1"
+				(pin power_in line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Transistor_BJT:Q_NPN_BCE"
 			(pin_names
 				(offset 0)
@@ -2413,7 +2609,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 78.74) (xy 30.48 81.28)
+			(xy 26.67 81.28) (xy 26.67 83.82)
 		)
 		(stroke
 			(width 0)
@@ -2423,7 +2619,7 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 68.58) (xy 30.48 68.58)
+			(xy 30.48 71.12) (xy 26.67 71.12)
 		)
 		(stroke
 			(width 0)
@@ -2433,7 +2629,7 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 25.4) (xy 43.18 27.94)
+			(xy 39.37 27.94) (xy 39.37 30.48)
 		)
 		(stroke
 			(width 0)
@@ -2443,7 +2639,17 @@
 	)
 	(wire
 		(pts
-			(xy 11.43 87.63) (xy 15.24 87.63)
+			(xy 106.68 53.34) (xy 111.76 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fee2ce0-440e-4c6b-aba7-dd291bf0622d")
+	)
+	(wire
+		(pts
+			(xy 7.62 90.17) (xy 11.43 90.17)
 		)
 		(stroke
 			(width 0)
@@ -2453,7 +2659,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 33.02) (xy 35.56 38.1)
+			(xy 31.75 35.56) (xy 31.75 40.64)
 		)
 		(stroke
 			(width 0)
@@ -2463,7 +2669,7 @@
 	)
 	(wire
 		(pts
-			(xy 12.7 58.42) (xy 34.29 58.42)
+			(xy 8.89 60.96) (xy 30.48 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2473,7 +2679,17 @@
 	)
 	(wire
 		(pts
-			(xy 12.7 68.58) (xy 12.7 71.12)
+			(xy 106.68 48.26) (xy 111.76 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a3cd65b-f81b-4aea-8022-29df095ff888")
+	)
+	(wire
+		(pts
+			(xy 8.89 71.12) (xy 8.89 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2483,7 +2699,7 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 63.5) (xy 21.59 63.5)
+			(xy 30.48 66.04) (xy 17.78 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2493,7 +2709,7 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 50.8) (xy 57.15 50.8)
+			(xy 44.45 53.34) (xy 53.34 53.34)
 		)
 		(stroke
 			(width 0)
@@ -2503,7 +2719,7 @@
 	)
 	(wire
 		(pts
-			(xy 21.59 63.5) (xy 21.59 66.04)
+			(xy 17.78 66.04) (xy 17.78 68.58)
 		)
 		(stroke
 			(width 0)
@@ -2513,7 +2729,7 @@
 	)
 	(wire
 		(pts
-			(xy 12.7 25.4) (xy 17.78 25.4)
+			(xy 8.89 27.94) (xy 13.97 27.94)
 		)
 		(stroke
 			(width 0)
@@ -2523,7 +2739,17 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 48.26) (xy 57.15 48.26)
+			(xy 106.68 55.88) (xy 111.76 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d54338b-cea0-4069-ad71-af53d167d970")
+	)
+	(wire
+		(pts
+			(xy 44.45 50.8) (xy 53.34 50.8)
 		)
 		(stroke
 			(width 0)
@@ -2533,7 +2759,7 @@
 	)
 	(wire
 		(pts
-			(xy 21.59 73.66) (xy 21.59 76.2)
+			(xy 17.78 76.2) (xy 17.78 78.74)
 		)
 		(stroke
 			(width 0)
@@ -2543,7 +2769,7 @@
 	)
 	(wire
 		(pts
-			(xy 11.43 85.09) (xy 15.24 85.09)
+			(xy 7.62 87.63) (xy 11.43 87.63)
 		)
 		(stroke
 			(width 0)
@@ -2553,7 +2779,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 68.58) (xy 30.48 71.12)
+			(xy 26.67 71.12) (xy 26.67 73.66)
 		)
 		(stroke
 			(width 0)
@@ -2563,7 +2789,7 @@
 	)
 	(wire
 		(pts
-			(xy 12.7 60.96) (xy 12.7 58.42)
+			(xy 8.89 63.5) (xy 8.89 60.96)
 		)
 		(stroke
 			(width 0)
@@ -2573,7 +2799,7 @@
 	)
 	(wire
 		(pts
-			(xy 11.43 92.71) (xy 15.24 92.71)
+			(xy 7.62 95.25) (xy 11.43 95.25)
 		)
 		(stroke
 			(width 0)
@@ -2583,7 +2809,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 45.72) (xy 35.56 46.99)
+			(xy 31.75 48.26) (xy 31.75 49.53)
 		)
 		(stroke
 			(width 0)
@@ -2593,7 +2819,7 @@
 	)
 	(wire
 		(pts
-			(xy 12.7 20.32) (xy 17.78 20.32)
+			(xy 8.89 22.86) (xy 13.97 22.86)
 		)
 		(stroke
 			(width 0)
@@ -2603,7 +2829,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 20.32) (xy 43.18 20.32)
+			(xy 34.29 22.86) (xy 39.37 22.86)
 		)
 		(stroke
 			(width 0)
@@ -2611,8 +2837,28 @@
 		)
 		(uuid "e93aa2b3-c7d2-449e-b1b0-7f0a6585c6e5")
 	)
+	(wire
+		(pts
+			(xy 106.68 50.8) (xy 111.76 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbf8a3da-e54e-49eb-89dc-fd55a584fa2e")
+	)
+	(label "3V3"
+		(at 120.65 19.05 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "04ad38c6-d092-4f94-851a-3df8e6201c47")
+	)
 	(label "GPIO3"
-		(at 35.56 46.99 0)
+		(at 31.75 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2622,7 +2868,7 @@
 		(uuid "0599163b-f452-499b-a7c4-19cd508817b7")
 	)
 	(label "ADC1"
-		(at 11.43 92.71 0)
+		(at 7.62 95.25 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2632,7 +2878,7 @@
 		(uuid "15ae6f4b-6313-4de3-99f5-ef8684b62c21")
 	)
 	(label "SWDCLK"
-		(at 48.26 48.26 0)
+		(at 44.45 50.8 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2642,7 +2888,7 @@
 		(uuid "246eef37-f1d6-4438-a55c-54130d9f2e3d")
 	)
 	(label "VSYS"
-		(at 12.7 20.32 0)
+		(at 8.89 22.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2651,8 +2897,18 @@
 		)
 		(uuid "28919ac8-0e21-4c60-8d11-b9764ba7f944")
 	)
+	(label "GND"
+		(at 120.65 39.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "292923b5-5bbd-4a43-8fa1-f0c8aac8ffd1")
+	)
 	(label "GPIO14"
-		(at 30.48 81.28 0)
+		(at 26.67 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2662,7 +2918,7 @@
 		(uuid "32450134-5978-4afa-bbcc-c21bbe2f7a40")
 	)
 	(label "GPIO10"
-		(at 12.7 71.12 0)
+		(at 8.89 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2672,7 +2928,7 @@
 		(uuid "34828c3d-2c46-40f0-bad2-af8f9843cd50")
 	)
 	(label "VSYS"
-		(at 44.45 63.5 0)
+		(at 40.64 66.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2681,8 +2937,18 @@
 		)
 		(uuid "3e9eae81-a087-4d39-927e-56d686354625")
 	)
+	(label "GPIO16"
+		(at 128.27 29.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "555995b2-ea58-4c18-8d05-a23e9272a887")
+	)
 	(label "AGND"
-		(at 11.43 87.63 0)
+		(at 7.62 90.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2692,7 +2958,7 @@
 		(uuid "61d3e542-424d-433d-a0ff-d08e7b89f1c8")
 	)
 	(label "GPIO12"
-		(at 21.59 76.2 0)
+		(at 17.78 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2702,7 +2968,17 @@
 		(uuid "67172e9f-7da4-4f2e-bb97-a2a84dc33abc")
 	)
 	(label "GND"
-		(at 43.18 38.1 0)
+		(at 106.68 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "74dcbf0d-99e4-495c-b28f-1cb1ce54b68b")
+	)
+	(label "GND"
+		(at 39.37 40.64 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2711,8 +2987,18 @@
 		)
 		(uuid "81877ab6-b721-4436-8195-6b7bb424a2c4")
 	)
+	(label "GPIO6"
+		(at 106.68 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87d9c921-d3b2-4482-af51-b894e6ef750e")
+	)
 	(label "GND"
-		(at 38.1 25.4 0)
+		(at 34.29 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2721,8 +3007,18 @@
 		)
 		(uuid "a515a457-95a9-4437-b847-3641a7def969")
 	)
+	(label "GPIO7"
+		(at 106.68 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b16fcaa8-1241-4c5d-add3-427fa6cd1dd2")
+	)
 	(label "GND"
-		(at 12.7 25.4 0)
+		(at 8.89 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2732,7 +3028,7 @@
 		(uuid "c8767a54-306b-4c06-9e16-4f57a38b34a0")
 	)
 	(label "3V3"
-		(at 11.43 85.09 0)
+		(at 7.62 87.63 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2741,8 +3037,28 @@
 		)
 		(uuid "d64a554f-294f-4227-8d12-128c6df82428")
 	)
+	(label "GPIO17"
+		(at 128.27 26.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d9ac1202-ec76-4216-8824-210c37c82a84")
+	)
+	(label "VSYS"
+		(at 106.68 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "df8eecd2-34e8-4772-8312-043c9d688962")
+	)
 	(label "SWDIO"
-		(at 48.26 50.8 0)
+		(at 44.45 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2753,7 +3069,7 @@
 	)
 	(symbol
 		(lib_id "Converter_DCDC:MEE1S0303SC")
-		(at 27.94 22.86 0)
+		(at 24.13 25.4 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2762,7 +3078,7 @@
 		(fields_autoplaced yes)
 		(uuid "06efaceb-2fd9-4eda-92b7-9500478e99c3")
 		(property "Reference" "PS1"
-			(at 27.94 12.7 0)
+			(at 24.13 15.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2770,7 +3086,7 @@
 			)
 		)
 		(property "Value" "MEE1S0303SC"
-			(at 27.94 15.24 0)
+			(at 24.13 17.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2778,7 +3094,7 @@
 			)
 		)
 		(property "Footprint" "Converter_DCDC:Converter_DCDC_Murata_MEE1SxxxxSC_THT"
-			(at 1.27 29.21 0)
+			(at -2.54 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2788,7 +3104,7 @@
 			)
 		)
 		(property "Datasheet" "https://power.murata.com/pub/data/power/ncl/kdc_mee1.pdf"
-			(at 54.61 30.48 0)
+			(at 50.8 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2798,7 +3114,7 @@
 			)
 		)
 		(property "Description" "1W, 1000 VDC isolated DC/DC converter, 3V3 input, 3V3 output, SIP"
-			(at 27.94 22.86 0)
+			(at 24.13 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2829,7 +3145,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 12.7 64.77 0)
+		(at 8.89 67.31 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2838,7 +3154,7 @@
 		(fields_autoplaced yes)
 		(uuid "1059002f-9382-455d-a7b4-aa8f954e2b2f")
 		(property "Reference" "R2"
-			(at 15.24 63.4999 0)
+			(at 11.43 66.0399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2847,7 +3163,7 @@
 			)
 		)
 		(property "Value" "330"
-			(at 15.24 66.0399 0)
+			(at 11.43 68.5799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2856,7 +3172,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 10.922 64.77 90)
+			(at 7.112 67.31 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2865,7 +3181,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 12.7 64.77 0)
+			(at 8.89 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2874,7 +3190,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 12.7 64.77 0)
+			(at 8.89 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2899,7 +3215,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 20.32 87.63 0)
+		(at 16.51 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2908,7 +3224,7 @@
 		(fields_autoplaced yes)
 		(uuid "27ab4bd7-412b-4c68-afbd-909dfe5fb849")
 		(property "Reference" "J1"
-			(at 22.86 87.6299 0)
+			(at 19.05 90.1699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2917,7 +3233,7 @@
 			)
 		)
 		(property "Value" "HUM_SENSOR"
-			(at 22.86 90.1699 0)
+			(at 19.05 92.7099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2926,7 +3242,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 20.32 87.63 0)
+			(at 16.51 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2935,7 +3251,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 20.32 87.63 0)
+			(at 16.51 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2944,7 +3260,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 20.32 87.63 0)
+			(at 16.51 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2975,7 +3291,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 21.59 69.85 0)
+		(at 17.78 72.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2984,7 +3300,7 @@
 		(fields_autoplaced yes)
 		(uuid "2fd1417f-04b0-41b9-ab37-d978fccd5246")
 		(property "Reference" "R3"
-			(at 24.13 68.5799 0)
+			(at 20.32 71.1199 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2993,7 +3309,7 @@
 			)
 		)
 		(property "Value" "220"
-			(at 24.13 71.1199 0)
+			(at 20.32 73.6599 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3002,7 +3318,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 19.812 69.85 90)
+			(at 16.002 72.39 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3011,7 +3327,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 21.59 69.85 0)
+			(at 17.78 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3020,7 +3336,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 21.59 69.85 0)
+			(at 17.78 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3045,7 +3361,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:Q_NPN_BCE")
-		(at 40.64 33.02 0)
+		(at 36.83 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3054,7 +3370,7 @@
 		(fields_autoplaced yes)
 		(uuid "3de4c388-62c5-4768-8793-b721165b71f4")
 		(property "Reference" "Q1"
-			(at 45.72 31.7499 0)
+			(at 41.91 34.2899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3063,7 +3379,7 @@
 			)
 		)
 		(property "Value" "Q_NPN_BCE"
-			(at 45.72 34.2899 0)
+			(at 41.91 36.8299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3072,7 +3388,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.72 30.48 0)
+			(at 41.91 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3081,7 +3397,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 40.64 33.02 0)
+			(at 36.83 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3090,7 +3406,7 @@
 			)
 		)
 		(property "Description" "NPN transistor, base/collector/emitter"
-			(at 40.64 33.02 0)
+			(at 36.83 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3117,33 +3433,35 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED_RGBA")
-		(at 39.37 63.5 0)
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 116.84 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "672d01d1-b3cc-4735-af65-a648041cf596")
-		(property "Reference" "D1"
-			(at 39.37 49.53 0)
+		(uuid "43c40384-2879-4354-8608-e25c1edefacb")
+		(property "Reference" "J2"
+			(at 119.38 50.7999 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "LED_RGBA"
-			(at 39.37 52.07 0)
+		(property "Value" "1602_I2C_LCD"
+			(at 119.38 53.3399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 64.77 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3152,7 +3470,81 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 39.37 64.77 0)
+			(at 116.84 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 116.84 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f11d56f7-9339-45cd-b7ca-0e05caf74b6d")
+		)
+		(pin "4"
+			(uuid "941d5605-4a64-445f-97de-a9ec6174274d")
+		)
+		(pin "3"
+			(uuid "b4485e3c-2997-47a0-a599-ac7c1bf4f271")
+		)
+		(pin "2"
+			(uuid "9411d4ce-988b-4295-9e63-2818f0886b67")
+		)
+		(instances
+			(project ""
+				(path "/07271398-dc5d-4d53-a521-b99fcb5d62d2"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED_RGBA")
+		(at 35.56 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "672d01d1-b3cc-4735-af65-a648041cf596")
+		(property "Reference" "D1"
+			(at 35.56 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED_RGBA"
+			(at 35.56 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 35.56 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3161,7 +3553,7 @@
 			)
 		)
 		(property "Description" "RGB LED, red/green/blue/anode"
-			(at 39.37 63.5 0)
+			(at 35.56 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3192,7 +3584,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 30.48 74.93 0)
+		(at 26.67 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3201,7 +3593,7 @@
 		(fields_autoplaced yes)
 		(uuid "8570c56d-1898-4a9d-9caf-cacbb77204d2")
 		(property "Reference" "R4"
-			(at 33.02 73.6599 0)
+			(at 29.21 76.1999 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3210,7 +3602,7 @@
 			)
 		)
 		(property "Value" "220"
-			(at 33.02 76.1999 0)
+			(at 29.21 78.7399 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3219,7 +3611,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 28.702 74.93 90)
+			(at 24.892 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3228,7 +3620,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 30.48 74.93 0)
+			(at 26.67 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3237,7 +3629,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 30.48 74.93 0)
+			(at 26.67 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3261,8 +3653,90 @@
 		)
 	)
 	(symbol
+		(lib_id "Sensor_Pressure:XGZP6859D")
+		(at 120.65 29.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a504b155-d734-4641-bfbb-ae7afa6635ee")
+		(property "Reference" "U1"
+			(at 114.3 27.9399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "BMP180"
+			(at 114.3 30.4799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Sensor_Pressure:CFSensor_XGZP6859D_7x7mm"
+			(at 123.19 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://cfsensor.com/wp-content/uploads/2025/02/XGZP6859D-Pressure-Sensor-V2.8.pdf"
+			(at 120.65 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "I2C pressure sensor, 24-bit, 2.5..5.5V supply"
+			(at 123.19 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1806be73-7579-4883-b996-4d79b3386612")
+		)
+		(pin "6"
+			(uuid "b3e7c57f-e7e1-46f0-b4b7-9754dfa6be88")
+		)
+		(pin "5"
+			(uuid "9c8baef0-7012-48b2-bf89-43d5b5d88c2d")
+		)
+		(pin "4"
+			(uuid "5ccea87c-51d8-424e-9658-6c92815f4782")
+		)
+		(pin "3"
+			(uuid "66dcaac7-96d5-4a6e-983a-867006d1b67d")
+		)
+		(pin "1"
+			(uuid "159935b4-d643-4236-9ab4-691a723d4c16")
+		)
+		(instances
+			(project ""
+				(path "/07271398-dc5d-4d53-a521-b99fcb5d62d2"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Buzzer")
-		(at 45.72 22.86 0)
+		(at 41.91 25.4 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3271,7 +3745,7 @@
 		(fields_autoplaced yes)
 		(uuid "a542d19c-2e7f-49d0-a84d-4fff03ab708f")
 		(property "Reference" "BZ1"
-			(at 49.53 21.5899 0)
+			(at 45.72 24.1299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3280,7 +3754,7 @@
 			)
 		)
 		(property "Value" "Buzzer"
-			(at 49.53 24.1299 0)
+			(at 45.72 26.6699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3289,7 +3763,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.085 20.32 90)
+			(at 41.275 22.86 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3298,7 +3772,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 45.085 20.32 90)
+			(at 41.275 22.86 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3307,7 +3781,7 @@
 			)
 		)
 		(property "Description" "Buzzer, polarized"
-			(at 45.72 22.86 0)
+			(at 41.91 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3332,7 +3806,7 @@
 	)
 	(symbol
 		(lib_id "MCU_Module:RaspberryPi_Pico")
-		(at 80.01 63.5 0)
+		(at 76.2 66.04 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3341,7 +3815,7 @@
 		(fields_autoplaced yes)
 		(uuid "c2d0001b-4f47-493d-9e63-7c32cea51e62")
 		(property "Reference" "A1"
-			(at 82.1533 97.79 0)
+			(at 78.3433 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3350,7 +3824,7 @@
 			)
 		)
 		(property "Value" "RaspberryPi_Pico"
-			(at 82.1533 100.33 0)
+			(at 78.3433 102.87 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3359,7 +3833,7 @@
 			)
 		)
 		(property "Footprint" "Module:RaspberryPi_Pico_Common_Unspecified"
-			(at 80.01 110.49 0)
+			(at 76.2 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3368,7 +3842,7 @@
 			)
 		)
 		(property "Datasheet" "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
-			(at 80.01 113.03 0)
+			(at 76.2 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3377,7 +3851,7 @@
 			)
 		)
 		(property "Description" "Versatile and inexpensive microcontroller module powered by RP2040 dual-core Arm Cortex-M0+ processor up to 133 MHz, 264kB SRAM, 2MB QSPI flash; also supports Raspberry Pi Pico 2"
-			(at 80.01 115.57 0)
+			(at 76.2 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3516,7 +3990,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 35.56 41.91 0)
+		(at 31.75 44.45 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3525,7 +3999,7 @@
 		(fields_autoplaced yes)
 		(uuid "d591b5a9-da80-414d-9f6c-99991874b2a3")
 		(property "Reference" "R1"
-			(at 38.1 40.6399 0)
+			(at 34.29 43.1799 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3534,7 +4008,7 @@
 			)
 		)
 		(property "Value" "1K"
-			(at 38.1 43.1799 0)
+			(at 34.29 45.7199 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3543,7 +4017,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 33.782 41.91 90)
+			(at 29.972 44.45 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3552,7 +4026,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 35.56 41.91 0)
+			(at 31.75 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3561,7 +4035,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 35.56 41.91 0)
+			(at 31.75 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
