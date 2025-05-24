@@ -172,11 +172,11 @@ async fn main(_spawner: Spawner) {
         lcd.write_str(&s).unwrap();
 
         // Display pressure on LCD
-        lcd.set_cursor(1, 3).unwrap();
+        lcd.set_cursor(1, 2).unwrap();
         lcd.write_str("P:").unwrap();
 
         s.clear();
-        write!(&mut s, "{:.03}hPa", pressure).unwrap();
+        write!(&mut s, "{}hPa", pressure).unwrap();
         lcd.write_str(&s).unwrap();
 
         match hum_whole {
