@@ -3,16 +3,16 @@
 
 use embassy_rp::adc::{Config as ConfigAdc, InterruptHandler, Adc, Channel as AdcChannel};
 use embassy_rp::pwm::{Config as ConfigPwm, Pwm};
-use embassy_rp::gpio::{Level, Pull, OutputOpenDrain};
+use embassy_rp::gpio::{Level, Pull};
 use embassy_rp::bind_interrupts;
 use embassy_executor::Spawner;
 use embassy_time::{Duration, Timer, Delay};
 use {defmt_rtt as _, panic_probe as _};
 use embassy_rp::i2c::{I2c, InterruptHandler as I2CInterruptHandler, Config as I2cConfig};
-use embedded_hal_async::i2c::{Error, I2c as _};
-use embassy_rp::peripherals::I2C1;
+use embassy_rp::peripherals::{I2C1, I2C0};
 use lcd_lcm1602_i2c::sync_lcd as lcd_i2c;
 use core::fmt::Write;
+use bmp180_embedded_hal as bmp180;
 
 // Import interrupts definition module
 mod irqs;
@@ -28,7 +28,8 @@ const HUM_MAX_VALUE: f32 = 4096.0;
 const LCD_ADDRESS: u8 = 0x27;
 
 bind_interrupts!(struct Irqs { ADC_IRQ_FIFO => InterruptHandler; });
-bind_interrupts!(struct I2cIrqs { I2C1_IRQ => I2CInterruptHandler<I2C1>; });
+bind_interrupts!(struct I2c0Irqs { I2C0_IRQ => I2CInterruptHandler<I2C0>; });
+bind_interrupts!(struct I2c1Irqs { I2C1_IRQ => I2CInterruptHandler<I2C1>; });
 
 fn init_pwm_config() -> (ConfigPwm, ConfigPwm, ConfigPwm) {
     let mut config_red: ConfigPwm = Default::default();
@@ -103,14 +104,13 @@ async fn main(_spawner: Spawner) {
     let mut adc_pin = AdcChannel::new_pin(peripherals.PIN_27, Pull::None); 
 
     // Set up the LCD I2C interface
-    let sda = peripherals.PIN_6;
-    let scl = peripherals.PIN_7;
-    let mut i2c_lcd = I2c::new_async(peripherals.I2C1, scl, sda, I2cIrqs, I2cConfig::default());
-
-    let mut lcd_delay = Delay;
+    let sda_lcd = peripherals.PIN_6;
+    let scl_lcd = peripherals.PIN_7;
+    let mut i2c_lcd = I2c::new_async(peripherals.I2C1, scl_lcd, sda_lcd, I2c1Irqs, I2cConfig::default());
+    let mut delay_lcd = Delay;
 
     // Initialize the LCD
-    let res = lcd_i2c::Lcd::new(&mut i2c_lcd, &mut lcd_delay)
+    let res = lcd_i2c::Lcd::new(&mut i2c_lcd, &mut delay_lcd)
         .with_address(LCD_ADDRESS)
         .with_cursor_on(false)
         .with_rows(2)
@@ -122,6 +122,18 @@ async fn main(_spawner: Spawner) {
 
     let mut lcd = res.unwrap();
 
+    // Set up the I2C for BMP180 sensor
+    let sda_bmp = peripherals.PIN_16;
+    let scl_bmp = peripherals.PIN_17;
+    let i2c_bmp = I2c::new_async(peripherals.I2C0, scl_bmp, sda_bmp, I2c0Irqs, I2cConfig::default());
+
+    // Initialize the BMP180 sensor
+    let mut bmp = bmp180::asynch::UninitBMP180::builder(i2c_bmp, Delay {})
+                .mode(bmp180::Mode::Standard)
+                .build()
+                .initialize()
+                .await.unwrap();
+
     loop {
         // Toggle buzzer if needed
         if buzzer_toggle {
@@ -130,16 +142,22 @@ async fn main(_spawner: Spawner) {
             buzzer.set_low();
         }
 
-        // Read humidity value
+        // Read humidity
         let adc_value = adc.read(&mut adc_pin).await.unwrap();
         let (hum_whole, hum_fraction) = compute_humidity(adc_value);
 
+        // Read temperature and pressure
+        bmp.update().await.unwrap();
+
+        let temperature = bmp.temperature_celsius();
+        let pressure = bmp.pressure() as f32 / 100000.0f32;
+
+        // Clear the LCD
+        lcd.clear().ok();
+        
         // Display humidity on LCD
-        lcd.clear().unwrap();
         lcd.set_cursor(0, 0).unwrap();
         lcd.write_str("Hu:").unwrap();
-
-        lcd.set_cursor(0, 3).unwrap();
         
         let mut s: heapless::String<32> = heapless::String::new();
         write!(&mut s, "{}.{:.02}", hum_whole, hum_fraction).unwrap();
@@ -148,7 +166,18 @@ async fn main(_spawner: Spawner) {
         // Display temperature on LCD
         lcd.set_cursor(0, 9).unwrap();
         lcd.write_str("T:").unwrap();
-        lcd.write_str("25.02").unwrap();
+
+        s.clear();
+        write!(&mut s, "{:.02}", temperature).unwrap();
+        lcd.write_str(&s).unwrap();
+
+        // Display pressure on LCD
+        lcd.set_cursor(1, 3).unwrap();
+        lcd.write_str("P:").unwrap();
+
+        s.clear();
+        write!(&mut s, "{:.03}hPa", pressure).unwrap();
+        lcd.write_str(&s).unwrap();
 
         match hum_whole {
             0..=40 => {
