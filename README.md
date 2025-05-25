@@ -1,12 +1,7 @@
 # Plant watering alarm
 When your plant is thirsty it can't tell you that, but I can help with it.
 
-:::info
-
-**Author**: Pacuraru Mihai-Dorin \
-**GitHub Project Link**: https://github.com/UPB-PMRust-Students/proiect-dmihai03
-
-:::
+**Author**: Pacuraru Mihai-Dorin
 
 ## Description
 
@@ -60,9 +55,7 @@ Add LCD Display and BMP180 temperature sensor. Finish writing code.
 - 16x2 LCD display
     - display data given by sensors
 
-<!-- [![](https://markdown-videos-api.jorgenkh.no/youtube/EuqZ8Y21hg4)](https://youtu.be/EuqZ8Y21hg4) -->
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/jeCahVfEJn8?si=uWEYXxEnHdD4ovef" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+[![](https://markdown-videos-api.jorgenkh.no/youtube/jeCahVfEJn8)](https://youtu.be/jeCahVfEJn8)
 
 ![](assets/demo.webp)
 
@@ -106,6 +99,20 @@ The format is
 | [lcd_lcm1602_i2c](https://docs.rs/lcd-lcm1602-i2c/latest/lcd_lcm1602_i2c/index.html) | LCD 16x2 i2c driver | Control LCD Display |
 | [bmp180_embedded_hal](https://docs.rs/bmp180-embedded-hal/latest/bmp180_embedded_hal/) | BMP180 driver | Control BMP180 sensor |
 | [core](https://doc.rust-lang.org/stable/std/index.html) | Rust stdlib | Format string for printing |
+
+The project implements a plant monitoring system using Rust on a Raspberry Pi Pico 2 with embassy-rs framework. The software:
+
+- monitors soil moisture via ADC readings, converting raw values to humidity percentages
+- eeads environmental conditions (temperature and pressure) using a BMP180 sensor over I2C
+- provides visual feedback through:
+    - RGB LED indicating moisture status (red for dry, yellow for warning, green for optimal, blue for too wet)
+    - 16x2 LCD display showing current humidity, temperature and pressure readings
+- gives audible alerts via a buzzer when moisture levels are outside the optimal range
+- implements power management by only powering the humidity sensor during readings
+- uses PWM control for RGB LED color mixing to indicate different humidity states
+
+The system runs continuously in a main loop, sampling sensor data every few seconds and updating the display and alerts accordingly. All peripheral access is handled through the embassy-rs library, providing safe and efficient abstractions over hardware.
+The humidity sensor is safely powering up only when reading data, preventing it from corrosion.
 
 ## Links
 
