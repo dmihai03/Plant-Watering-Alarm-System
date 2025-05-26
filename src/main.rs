@@ -190,22 +190,22 @@ async fn main(_spawner: Spawner) {
 
         // Get the whole part of the humidity percentage
         match hum_percentage as u32 {
-            0..=20 => {
+            0..=35 => {
                 // Too low, turn on the buzzer and set LED to red
                 buzzer_toggle = true;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Red);
             }
-            21..=25 => {
+            36..=45 => {
                 // Normal to low, turn off the buzzer and set LED to yellow, marking the plant has to be watered soon
                 buzzer_toggle = false;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Yellow);
             }
-            26..=65 => {
+            46..=75 => {
                 // Normal, turn off the buzzer and set LED to green
                 buzzer_toggle = false;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Green);
             }
-            66.. => {
+            76.. => {
                 // Too high, turn on the buzzer and set LED to blue
                 buzzer_toggle = true;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Blue);
