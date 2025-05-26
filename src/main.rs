@@ -49,10 +49,6 @@ fn init_pwm_config() -> (ConfigPwm, ConfigPwm, ConfigPwm) {
 
 fn compute_humidity(adc_value: u16) -> f32 {
     let hum_percentage = 100.0 - ((adc_value as f32 / HUM_MAX_VALUE) * 100.0);
-    // let hum_rounded = (hum_percentage * 100.0) as u32;
-    // let hum_whole = hum_rounded / 100;
-    // let hum_fraction = hum_rounded % 10;
-    // (hum_whole, hum_fraction)
     hum_percentage
 }
 
@@ -217,6 +213,6 @@ async fn main(_spawner: Spawner) {
         }
 
         // Wait for a while before the next reading
-        Timer::after(Duration::from_secs(2)).await;
+        Timer::after(Duration::from_secs(3)).await;
     }
 }
