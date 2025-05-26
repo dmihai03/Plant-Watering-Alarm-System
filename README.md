@@ -12,32 +12,9 @@ The core components include a Raspberry Pi Pico 2 microcontroller, soil moisture
 - yellow (prepare for watering)
 - red (urgent watering)
 
+## Requirements
 
-## Motivation
-
-I had a plant that i've forgot to water and died.
-
-## Architecture 
-
-![Plant Watering Alarm System Architecture](assets/architecture.svg)
-
-## Log
-
-<!-- write your progress here every week -->
-
-### Week 5 - 11 May
-
-Write documentation.
-
-### Week 12 - 18 May
-
-Assemble hardware components and write demo source code.
-
-### Week 19 - 25 May
-
-Add LCD Display and BMP180 temperature sensor. Finish writing code.
-
-## Hardware
+### Hardware
 
 - 2x Raspberry Pi Pico 2W
     - one for flashing the program to the other
@@ -59,20 +36,10 @@ Add LCD Display and BMP180 temperature sensor. Finish writing code.
 
 ![](assets/demo.webp)
 
-### Schematic
+#### Schematic
 ![](assets/schematic.svg)
 
-### Bill of Materials
-
-<!-- Fill out this table with all the hardware components that you might need.
-
-The format is 
-```
-| [Device](link://to/device) | This is used ... | [price](link://to/store) |
-
-```
-
--->
+#### Bill of Materials
 
 | Device | Usage | Price |
 |--------|--------|-------|
@@ -89,7 +56,7 @@ The format is
 | [Wires](https://www.emag.ro/10-x-fire-dupont-tata-tata-20cm-cl55/pd/DV8M9WBBM/?ref=history-shopping_422378681_12161_1) | The Wires | 10 RON |
 | Total | 151 |
 
-## Software
+### Software
 
 | Library | Description | Usage |
 |---------|-------------|-------|
@@ -114,11 +81,9 @@ The project implements a plant monitoring system using Rust on a Raspberry Pi Pi
 The system runs continuously in a main loop, sampling sensor data every few seconds and updating the display and alerts accordingly. All peripheral access is handled through the embassy-rs library, providing safe and efficient abstractions over hardware.
 The humidity sensor is safely powering up only when reading data, preventing it from corrosion.
 
-## Links
+## Hardware design
 
-<!-- Add a few links that inspired you and that you think you will use for your project -->
+![](assets/hardware_design.svg)
 
-1. [Async dev lab](https://pmrust.pages.upb.ro/docs/acs_cc/lab/04)
-2. [Serial Peripheral Interface](https://pmrust.pages.upb.ro/docs/acs_cc/lab/05)
-3. [Inter-Integrated Circuit](https://pmrust.pages.upb.ro/docs/acs_cc/lab/06)
-4. [Plants Care Guide](https://plnts.com/en/care/doctor/temperature-and-humidity)
+## Software design
+![](assets/software_design.svg)
