@@ -140,16 +140,17 @@ async fn main(_spawner: Spawner) {
     loop {
         // Turn on humidity sensor
         adc_toggle.set_high();
-        // Wait for the sensor to turn on
+
+        // Wait for the sensor to stabilize
         Timer::after(Duration::from_millis(250)).await;
         
         // Read humidity
         let adc_value = adc.read(&mut adc_pin).await.unwrap();
-        // let (hum_whole, hum_fraction) = compute_humidity(adc_value);
-        let hum_percentage = compute_humidity(adc_value);
 
         // Turn off humidity sensor
         adc_toggle.set_low();
+        
+        let hum_percentage = compute_humidity(adc_value);
 
         // Read temperature and pressure
         bmp.update().await.unwrap();
@@ -193,22 +194,22 @@ async fn main(_spawner: Spawner) {
 
         // Get the whole part of the humidity percentage
         match hum_percentage as u32 {
-            0..=40 => {
+            0..=20 => {
                 // Too low, turn on the buzzer and set LED to red
                 buzzer_toggle = true;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Red);
             }
-            41..=50 => {
+            21..=25 => {
                 // Normal to low, turn off the buzzer and set LED to yellow, marking the plant has to be watered soon
                 buzzer_toggle = false;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Yellow);
             }
-            51..=75 => {
+            26..=65 => {
                 // Normal, turn off the buzzer and set LED to green
                 buzzer_toggle = false;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Green);
             }
-            76.. => {
+            66.. => {
                 // Too high, turn on the buzzer and set LED to blue
                 buzzer_toggle = true;
                 set_led_color(&mut config_red, &mut config_green, &mut config_blue, &mut pwm_red, &mut pwm_green, &mut pwm_blue, LEDColor::Blue);
